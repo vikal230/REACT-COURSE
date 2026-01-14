@@ -1,0 +1,17 @@
+.kg-item{
+  background-color: floralwhite;
+}
+.kg-span{
+  font-weight: 500;
+  color: orangered;
+}
+.button{
+  margin-left: 20px;
+  padding: 5px 10px;
+  background-color: skyblue;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  float: right;
+} 

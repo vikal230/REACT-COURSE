@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>use state</title>
+</head>
+<body>
+  <script>
+
+    // let count = 0;
+
+    // function setCount(newCount) {
+    //   count = newCount;
+    //   render();
+    // }
+
+    // function render() {
+    //   document.body.innerHTML = `
+    //     <p>Count: ${count}</p>
+    //     <button id="increment">Increment</button>
+    //     <button id="decrement">Decrement</button>
+    //   `;
+
+    //   document.getElementById('increment').onclick = () => setCount(count + 1);
+    //   document.getElementById('decrement').onclick = () => setCount(count - 1);
+    // }
+
+    // render();
+
+    //managing state with hooks
+    function useState(initialValue) {
+      let _val = initialValue; // hold our state in a closure
+
+      function state() {
+        return _val;
+      }
+
+      function setState(newVal) {
+        _val = newVal;
+        render();
+      }
+
+      return [state, setState];
+    }
+    const [getCount, setCount] = useState(0);
+    function render() {
+      document.body.innerHTML = `
+        <p>Count: ${getCount()}</p>
+        <button id="increment">Increment</button>
+        <button id="decrement">Decrement</button>
+      `;
+
+      document.getElementById('increment').onclick = () => setCount(getCount() + 1);
+      document.getElementById('decrement').onclick = () => setCount(getCount() - 1);
+    }
+    render();
+    
+  </script>
+</body>
+</html>
